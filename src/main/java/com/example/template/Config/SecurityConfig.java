@@ -18,6 +18,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.reactive.CorsConfigurationSource;
@@ -26,9 +27,14 @@ import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
 @Configuration
 @EnableWebFluxSecurity
 public class SecurityConfig {
+
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
     @Bean
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
-        return http.cors(cors -> cors.configurationSource(this.corsConfigurationSource())).csrf(csrf -> csrf.disable()).authorizeExchange(exchanges -> ((ServerHttpSecurity.AuthorizeExchangeSpec.Access)((ServerHttpSecurity.AuthorizeExchangeSpec.Access)((ServerHttpSecurity.AuthorizeExchangeSpec.Access)exchanges.pathMatchers(new String[]{"/management/**"})).permitAll().pathMatchers(new String[]{"/swagger-ui.html", "/swagger-ui/**", "/api-docs/**", "/webjars/**"})).permitAll().pathMatchers(new String[]{"/", "/api/users/**", "/api/users/**", "/tmp/tempo/traces"})).permitAll().anyExchange().authenticated()).build();
+        return http.cors(cors -> cors.configurationSource(this.corsConfigurationSource())).csrf(csrf -> csrf.disable()).authorizeExchange(exchanges -> ((ServerHttpSecurity.AuthorizeExchangeSpec.Access)((ServerHttpSecurity.AuthorizeExchangeSpec.Access)((ServerHttpSecurity.AuthorizeExchangeSpec.Access)exchanges.pathMatchers(new String[]{"/management/**"})).permitAll().pathMatchers(new String[]{"/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/webjars/**"})).permitAll().pathMatchers(new String[]{"/", "/api/users/**", "/api/**", "/tmp/tempo/traces"})).permitAll().anyExchange().authenticated()).build();
     }
 
     @Bean
