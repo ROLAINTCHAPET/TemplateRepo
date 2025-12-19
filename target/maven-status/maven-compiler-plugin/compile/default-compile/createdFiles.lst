@@ -1,15 +1,17 @@
+com/example/template/Controller/ZoneRequest.class
 com/example/template/Repository/GeoCodeCacheRepository.class
 com/example/template/Service/ProximitySearchService.class
 com/example/template/DTO/ReverseGeoCode/ReverseGeoCodeRequestDTO.class
 com/example/template/DTO/ZoneDTO.class
 com/example/template/Repository/ZoneRepository.class
+com/example/template/Controller/ProximitySearchController.class
 com/example/template/DTO/Favorite/FavoriteRequest.class
 com/example/template/Entity/GeoCodeCache.class
 com/example/template/Repository/PlaceRepository.class
 com/example/template/Controller/GeoCodeController.class
 com/example/template/DTO/ProximitySearch/ProximitySearchResponseDTO.class
 com/example/template/Service/GeoCodeService.class
-com/example/template/Controller/ProximitySerachController.class
+com/example/template/Controller/ZoneController.class
 com/example/template/DTO/ProximitySearch/ProximitySearchResponseDTO$PlaceResult.class
 com/example/template/TemplateApplication.class
 com/example/template/DTO/DistanceCalculating/DistanceRequestDTO.class
@@ -25,6 +27,7 @@ com/example/template/Controller/ReverseGeoCodeController.class
 com/example/template/DTO/PlaceDTO.class
 com/example/template/Service/ReverseGeoCodeService.class
 com/example/template/Entity/Zone.class
+com/example/template/Service/ZoneService.class
 com/example/template/Config/OpenApiConfig.class
 com/example/template/Config/WebClientConfig.class
 com/example/template/DTO/GeoCode/GeoCodeRequestDTO.class

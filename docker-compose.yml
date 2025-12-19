@@ -31,7 +31,7 @@ services:
       - app-network
 
   postgres:
-    image: postgres:14
+    image: postgis/postgis:14-3.2 # Image contenant l'extension
     container_name: postgres
     environment:
       - POSTGRES_DB=observe_user

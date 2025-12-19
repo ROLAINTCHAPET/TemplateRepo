@@ -1,23 +1,20 @@
 package com.example.template.Repository;
 
 import com.example.template.Entity.Zone;
+import com.example.template.Entity.Zone;
+import org.springframework.data.r2dbc.repository.Query;
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 
 public interface ZoneRepository extends ReactiveCrudRepository<Zone, Long> {
-    // Recherche par nom
-    Mono<Zone> findByName(String name);
 
-    // Recherche par nom (insensible à la casse)
-    Mono<Zone> findByNameIgnoreCase(String name);
+    // ST_AsText convertit la géométrie binaire en String lisible pour Java
+    @Query("SELECT id, name, zone_type, ST_AsText(boundary) as boundary " +
+            "FROM geo_zones " +
+            "WHERE ST_Contains(boundary, ST_SetSRID(ST_MakePoint(:lon, :lat), 4326))")
+    Flux<Zone> findZonesContainingPoint(double lat, double lon);
 
-    // Vérifier si une zone existe par nom
-    Mono<Boolean> existsByName(String name);
-
-    // Supprimer par nom
-    Mono<Void> deleteByName(String name);
-
-    // Recherche par nom contenant une chaîne
-    Flux<Zone> findByNameContainingIgnoreCase(String namePart);
+    // Récupère toutes les zones en convertissant la géométrie en texte WKT
+    @Query("SELECT id, name, zone_type, ST_AsText(boundary) as boundary FROM geo_zones")
+    Flux<Zone> findAllWithWkt();
 }

@@ -77,4 +77,8 @@ public interface GeoCodeCacheRepository extends ReactiveCrudRepository<GeoCodeCa
      */
     @Query("SELECT SUM(hits) FROM geocode_cache")
     Mono<Long> sumTotalHits();
+
+    @Query("SELECT * FROM geocode_cache " +
+            "WHERE ST_DWithin(location, ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography, :radiusInMeters)")
+    Flux<GeoCodeCache> findByLocationProximity(double lat, double lon, double radiusInMeters);
 }
