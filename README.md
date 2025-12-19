@@ -874,3 +874,4 @@ MIT License - Voir le fichier [LICENSE](LICENSE) pour plus de détails.
 
 **Infrastructure YowYob** - *Scalable, Resilient, Cloud-Native*
 
+# TemplateRepo
